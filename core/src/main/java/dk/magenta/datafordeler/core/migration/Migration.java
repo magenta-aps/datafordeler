@@ -79,7 +79,7 @@ public class Migration {
         String hql = "from " + model.getCanonicalName() + " where " + s;
         System.out.println(hql);
         long count = 0;
-        HashSet<Long> seen = new HashSet<>();
+//        HashSet<Long> seen = new HashSet<>();
         Transaction transaction = session.beginTransaction();
         try {
             for (int i=0; i<100000000; i++) {
@@ -96,11 +96,11 @@ public class Migration {
                     if (id == null) {
                         throw new EndIteration("No id");
                     }
-                    if (seen.contains(id)) {
-                        throw new EndIteration("Already seen " + id);
-                    }
+//                    if (seen.contains(id)) {
+//                        throw new EndIteration("Already seen " + id);
+//                    }
                     updateTimestamp.invoke(t);
-                    seen.add(id);
+//                    seen.add(id);
                 }
                 session.flush();
                 session.clear();
