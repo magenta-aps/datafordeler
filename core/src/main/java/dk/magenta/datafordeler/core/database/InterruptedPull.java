@@ -1,5 +1,6 @@
 package dk.magenta.datafordeler.core.database;
 
+import dk.magenta.datafordeler.core.migration.MigrateModel;
 import dk.magenta.datafordeler.core.plugin.Plugin;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
@@ -24,7 +25,7 @@ import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
  */
 @Entity
 @Table(name = "interrupted_pull")
-public class InterruptedPull extends DatabaseEntry {
+public class InterruptedPull extends DatabaseEntry implements MigrateModel {
 
 
     @Column
@@ -55,8 +56,7 @@ public class InterruptedPull extends DatabaseEntry {
     }
 
 
-//    @Column(columnDefinition = "datetime2")
-    @Transient
+    @Column
     private OffsetDateTime startTime;
 
     @Column(name="startTime"+"_new")
@@ -67,13 +67,12 @@ public class InterruptedPull extends DatabaseEntry {
     }
 
     public void setStartTime(OffsetDateTime startTime) {
-        this.startTime = fixOffsetIn(startTime);
+        this.startTime = startTime;
         this.startTimeNew = startTime;
     }
 
 
-//    @Column(columnDefinition = "datetime2")
-    @Transient
+    @Column
     private OffsetDateTime interruptTime;
 
     @Column(name="interruptTime"+"_new")
@@ -139,8 +138,8 @@ public class InterruptedPull extends DatabaseEntry {
     }
 
     public void updateTimestamp() {
-        this.startTimeNew = Bitemporal.fixOffsetOut(this.startTime);
-        this.interruptTimeNew = Bitemporal.fixOffsetOut(this.interruptTime);
+        this.startTime = this.startTimeNew;
+        this.interruptTime = this.interruptTimeNew;
     }
 
     public static List<String> updateFields() {

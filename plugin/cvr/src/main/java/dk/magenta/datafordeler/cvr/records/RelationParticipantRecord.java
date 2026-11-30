@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import dk.magenta.datafordeler.core.database.Bitemporal;
 import dk.magenta.datafordeler.core.database.Monotemporal;
 import dk.magenta.datafordeler.core.database.Nontemporal;
+import dk.magenta.datafordeler.core.migration.MigrateModel;
 import dk.magenta.datafordeler.cvr.BitemporalSet;
 import dk.magenta.datafordeler.cvr.CvrPlugin;
 import dk.magenta.datafordeler.cvr.RecordSet;
@@ -26,7 +27,7 @@ import java.util.function.Consumer;
 @Table(name = CvrPlugin.DEBUG_TABLE_PREFIX + RelationParticipantRecord.TABLE_NAME)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonFilter("ParticipantRecordFilter")  // Keeps businessKey from being outputted in normal outputwrappers
-public class RelationParticipantRecord extends CvrBitemporalRecord {
+public class RelationParticipantRecord extends CvrBitemporalRecord implements MigrateModel {
 
     public static final String TABLE_NAME = CompanyParticipantRelationRecord.TABLE_NAME + "_participant";
 

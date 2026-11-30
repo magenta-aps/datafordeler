@@ -22,7 +22,7 @@ import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
 @Table(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME, indexes = {
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_ENTITY, columnList = PersonDataEventDataRecord.DB_FIELD_ENTITY + DatabaseEntry.REF),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_FIELD, columnList = PersonDataEventDataRecord.DB_FIELD_FIELD),
-        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_TIMESTAMP, columnList = PersonDataEventDataRecord.DB_FIELD_TIMESTAMP)
+        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_TIMESTAMP+"_new", columnList = PersonDataEventDataRecord.DB_FIELD_TIMESTAMP+"_new")
 })
 public class PersonDataEventDataRecord extends CprRecordEntity {
 
@@ -35,7 +35,7 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
 
     public PersonDataEventDataRecord(OffsetDateTime timestamp, String field, Long oldItem, String text) {
         this.setDafoUpdated(OffsetDateTime.now());
-        this.timestamp = fixOffsetIn(timestamp);
+        this.timestamp = timestamp;
         this.timestampNew = timestamp;
         this.field = field;
         this.oldItem = oldItem;
@@ -86,8 +86,7 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
 
 
     public static final String DB_FIELD_TIMESTAMP = "timestamp";
-//    @Column(name = DB_FIELD_TIMESTAMP, columnDefinition = "datetime2")
-    @Transient
+    @Column(name = DB_FIELD_TIMESTAMP)
     @JsonIgnore
     private OffsetDateTime timestamp;
 
@@ -118,7 +117,7 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
 
     public void updateTimestamp() {
         super.updateTimestamp();
-        this.timestampNew = Bitemporal.fixOffsetOut(this.timestamp);
+        this.timestamp = this.timestampNew;
     }
 
     public static List<String> updateFields() {
