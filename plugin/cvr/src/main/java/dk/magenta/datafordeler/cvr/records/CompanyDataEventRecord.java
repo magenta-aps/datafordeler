@@ -137,12 +137,6 @@ public class CompanyDataEventRecord extends CvrNontemporalRecord implements Migr
         return Objects.hash(super.hashCode(), field, text, oldItem, timestamp, getDafoUpdated());
     }
 
-
-    @JsonIgnore
-    @Column(name = DB_FIELD_DAFO_UPDATED)
-    protected OffsetDateTime dafoUpdated = null;
-
-
     public void updateTimestamp() {
         super.updateTimestamp();
         this.dafoUpdated = this.dafoUpdatedNew;
