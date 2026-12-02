@@ -61,18 +61,16 @@ public class UnitAddressRawData extends SumiffiikRawData {
         System.out.println("unitNumber: "+this.properties.unitNumber);
         ArrayList<GeoMonotemporalRecord> records = new ArrayList<>();
 
-        if (this.properties.usage != null) {
-            if (usageMap.containsKey(this.properties.usage)) {
-                records.add(
-                        new UnitAddressUsageRecord(usageMap.get(this.properties.usage))
-                );
-            } else {
-                log.error("Unknown usage: " + this.properties.usage + " at objectId " + this.properties.objectId);
-            }
-        } else {
+        if (this.properties.usage == null) {
             records.add(
                     new UnitAddressUsageRecord(null)
             );
+        } else if (usageMap.containsKey(this.properties.usage)) {
+            records.add(
+                    new UnitAddressUsageRecord(usageMap.get(this.properties.usage))
+            );
+        } else {
+            log.error("Unknown usage: " + this.properties.usage + " at objectId " + this.properties.objectId);
         }
         records.add(
                 new UnitAddressNumberRecord(this.properties.unitNumber)
