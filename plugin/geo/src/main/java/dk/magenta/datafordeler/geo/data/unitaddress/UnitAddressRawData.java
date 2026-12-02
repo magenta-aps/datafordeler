@@ -69,6 +69,10 @@ public class UnitAddressRawData extends SumiffiikRawData {
             } else {
                 log.error("Unknown usage: " + this.properties.usage + " at objectId " + this.properties.objectId);
             }
+        } else {
+            records.add(
+                    new UnitAddressUsageRecord(null)
+            );
         }
         records.add(
                 new UnitAddressNumberRecord(this.properties.unitNumber)
