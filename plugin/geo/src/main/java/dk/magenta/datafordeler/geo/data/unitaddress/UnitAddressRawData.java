@@ -70,7 +70,7 @@ public class UnitAddressRawData extends SumiffiikRawData {
                     new UnitAddressUsageRecord(usageMap.get(this.properties.usage))
             );
         } else {
-            log.error("Unknown usage: " + this.properties.usage + " at objectId " + this.properties.objectId);
+            log.error("Unknown usage: " + this.properties.usage + " at objectId "+this.properties.objectId);
         }
         records.add(
                 new UnitAddressNumberRecord(this.properties.unitNumber)
