@@ -66,11 +66,12 @@ public class UnitAddressRawData extends SumiffiikRawData {
                     new UnitAddressUsageRecord(null)
             );
         } else if (usageMap.containsKey(this.properties.usage)) {
-            records.add(
-                    new UnitAddressUsageRecord(usageMap.get(this.properties.usage))
-            );
-        } else {
-            log.error("Unknown usage: " + this.properties.usage + " at objectId "+this.properties.objectId);
+                records.add(
+                        new UnitAddressUsageRecord(usageMap.get(this.properties.usage))
+                );
+            } else {
+                log.error("Unknown usage: " + this.properties.usage + " at objectId " + this.properties.objectId);
+            }
         }
         records.add(
                 new UnitAddressNumberRecord(this.properties.unitNumber)
