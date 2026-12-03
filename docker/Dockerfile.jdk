@@ -1,4 +1,4 @@
-FROM jelastic/maven:3.10.2-temurinjdk-25.0.5.1-almalinux-9
+FROM jelastic/maven:3.9.9-openjdk-23.0.1-almalinux-9
 
 WORKDIR /app/
 

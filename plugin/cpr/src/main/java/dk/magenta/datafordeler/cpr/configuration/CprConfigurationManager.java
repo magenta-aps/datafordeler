@@ -26,13 +26,6 @@ public class CprConfigurationManager extends ConfigurationManager<CprConfigurati
     public void init() {
         // Very important to call init() on ConfigurationManager, or the config will not be loaded
         super.init();
-        /*try {
-            this.setDirectPassword("newpassword");
-        } catch (GeneralSecurityException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }*/
     }
 
     @Override
@@ -100,25 +93,6 @@ public class CprConfigurationManager extends ConfigurationManager<CprConfigurati
         } finally {
             session.close();
         }
-
-        /*try {
-            CprConfiguration configuration = super.getConfiguration();
-            Files.write(new File(encryptedPassword + UUID.randomUUID()).toPath(), configuration.getEncryptedDirectPassword());
-        } catch (Exception e) {
-            log.error("Exception", e);
-        }*/
     }
-/*
-    @PostConstruct
-    public void printDirectPassword() throws GeneralSecurityException, IOException {
-        try {
-            String encryptedPasswordFileName = "/tmp/cpr_key.json";
-            CprConfiguration configuration = super.getConfiguration();
-            configuration.setDirectPasswordPasswordEncryptionFile(new File(encryptedPasswordFileName));
-            System.out.println("Encrypted password: " + configuration.getEncryptedDirectPassword());
-            System.out.println("Password: " + configuration.getDirectPassword());
-        } catch (Exception ioe) {
-            log.error("Exception", ioe);
-        }
-    }*/
+
 }
