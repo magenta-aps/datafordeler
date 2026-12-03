@@ -36,7 +36,7 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
 
 
     public OffsetDateTime getRegistrationFrom() {
-        return this.registrationFromNew;
+        return this.registrationFrom;
     }
 
     public void setRegistrationFrom(OffsetDateTime registrationFrom) {
@@ -62,7 +62,7 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
     private OffsetDateTime registrationToNew;
 
     public OffsetDateTime getRegistrationTo() {
-        return this.registrationToNew;
+        return this.registrationTo;
     }
 
     public void setRegistrationTo(OffsetDateTime registrationTo) {
@@ -167,8 +167,6 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
 
     public void updateTimestamp() {
         super.updateTimestamp();
-//        this.registrationFromNew = Bitemporal.fixOffsetOut(this.registrationFrom);
-//        this.registrationToNew = Bitemporal.fixOffsetOut(this.registrationTo);
         this.registrationFrom = this.registrationFromNew;
         this.registrationTo = this.registrationToNew;
     }

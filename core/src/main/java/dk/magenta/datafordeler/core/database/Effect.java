@@ -125,7 +125,7 @@ public abstract class Effect<R extends Registration, V extends Effect, D extends
     private OffsetDateTime effectFromNew;
 
     public OffsetDateTime getEffectFrom() {
-        return this.effectFromNew;
+        return this.effectFrom;
     }
 
     public void setEffectFrom(OffsetDateTime effectFrom) {
@@ -146,7 +146,7 @@ public abstract class Effect<R extends Registration, V extends Effect, D extends
     private OffsetDateTime effectToNew;
 
     public OffsetDateTime getEffectTo() {
-        return this.effectToNew;
+        return this.effectTo;
     }
 
     public void setEffectTo(OffsetDateTime effectTo) {

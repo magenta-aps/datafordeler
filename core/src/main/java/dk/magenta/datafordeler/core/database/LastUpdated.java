@@ -51,7 +51,7 @@ public class LastUpdated extends DatabaseEntry {
     }
 
     public OffsetDateTime getTimestamp() {
-        return this.timestampNew;
+        return this.timestamp;
     }
 
     public void setTimestamp(OffsetDateTime timestamp) {

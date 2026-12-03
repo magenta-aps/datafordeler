@@ -90,7 +90,7 @@ public abstract class Registration<E extends Entity, R extends Registration, V e
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "registration")
     @Filters({
-            @Filter(name = Effect.FILTER_EFFECT_TO, condition = "(effectFromNew < :" + Effect.FILTERPARAM_EFFECT_TO + " or effectFromNew is null)")
+            @Filter(name = Effect.FILTER_EFFECT_TO, condition = "(effectFrom < :" + Effect.FILTERPARAM_EFFECT_TO + " or effectFrom is null)")
     })
     protected List<V> effects;
 
@@ -211,7 +211,7 @@ public abstract class Registration<E extends Entity, R extends Registration, V e
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
     public OffsetDateTime getRegistrationFrom() {
-        return this.registrationFromNew;
+        return this.registrationFrom;
     }
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
@@ -233,7 +233,7 @@ public abstract class Registration<E extends Entity, R extends Registration, V e
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
     public OffsetDateTime getRegistrationTo() {
-        return this.registrationToNew;
+        return this.registrationTo;
     }
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
@@ -285,7 +285,7 @@ public abstract class Registration<E extends Entity, R extends Registration, V e
 
     @JsonProperty("sidstImporteret")
     public OffsetDateTime getLastImportTime() {
-        return this.lastImportTimeNew;
+        return this.lastImportTime;
     }
 
     public void setLastImportTime(OffsetDateTime lastImportTime) {

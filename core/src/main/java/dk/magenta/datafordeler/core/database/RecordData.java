@@ -41,7 +41,7 @@ public class RecordData extends DatabaseEntry implements Comparable<RecordData> 
     private OffsetDateTime timestamp;
 
     public OffsetDateTime getTimestamp() {
-        return this.timestampNew;
+        return this.timestamp;
     }
 
     @JsonIgnore
