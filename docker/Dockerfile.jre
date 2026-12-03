@@ -1,4 +1,4 @@
-FROM jelastic/maven:3.10.2-openjdk-25.0.5.1-almalinux-9 AS build
+FROM jelastic/maven:3.10.2-temurinjdk-25.0.5.1-almalinux-9 AS build
 
 WORKDIR /build/
 
