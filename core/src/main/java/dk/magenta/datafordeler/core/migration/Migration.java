@@ -37,10 +37,10 @@ public class Migration {
     public void run() throws InvocationTargetException, NoSuchMethodException, IllegalAccessException {
         if (this.engine.isMigrateEnabled()) {
             this.runForPackage("dk.magenta.datafordeler.cpr");
-//            this.runForPackage("dk.magenta.datafordeler.cvr");
-//            this.runForPackage("dk.magenta.datafordeler.geo");
-//            this.runForPackage("dk.magenta.datafordeler.ger");
-//            this.runForPackage("dk.magenta.datafordeler.core");
+            this.runForPackage("dk.magenta.datafordeler.cvr");
+            this.runForPackage("dk.magenta.datafordeler.geo");
+            this.runForPackage("dk.magenta.datafordeler.ger");
+            this.runForPackage("dk.magenta.datafordeler.core");
         }
     }
 
@@ -73,46 +73,47 @@ public class Migration {
         Method updateFields = model.getMethod("updateFields");
         List<String> fields = (List<String>) updateFields.invoke(null);
         for (String field : fields) {
-            s.add("(" + field + " is not null and " + field + "New is null)");
+            s.add("(" + field + " is null and " + field + "New is not null)");
         }
         Method updateTimestamp = model.getMethod("updateTimestamp");
         String hql = "from " + model.getCanonicalName() + " where " + s;
         System.out.println(hql);
         long count = 0;
-        HashSet<Long> seen = new HashSet<>();
-        Transaction transaction = session.beginTransaction();
         try {
             for (int i=0; i<100000000; i++) {
-                Query<T> query = session.createQuery(hql, model);
-                query.setFirstResult(0);  // Always select the first 1000 items that match the query
-                // they will be updated, and other items will match in next iteration
-                query.setMaxResults(1000);
-                List<T> list = query.getResultList();
-                if (list.isEmpty()) {
-                    throw new EndIteration("Empty results");
-                }
-                for (T t : list) {
-                    Long id = t.getId();
-                    if (id == null) {
-                        throw new EndIteration("No id");
+                Transaction transaction = session.beginTransaction();
+                try {
+                    Query<T> query = session.createQuery(hql, model);
+                    query.setFirstResult(0);  // Always select the first 1000 items that match the query
+                    // they will be updated, and other items will match in next iteration
+                    query.setMaxResults(1000);
+                    List<T> list = query.getResultList();
+                    if (list.isEmpty()) {
+                        throw new EndIteration("Empty results");
                     }
-                    if (seen.contains(id)) {
-                        throw new EndIteration("Already seen " + id);
+                    for (T t : list) {
+                        Long id = t.getId();
+                        if (id == null) {
+                            throw new EndIteration("No id");
+                        }
+                        updateTimestamp.invoke(t);
                     }
-                    updateTimestamp.invoke(t);
-                    seen.add(id);
+                    session.flush();
+                    session.clear();
+                    count += list.size();
+                    System.out.println(count);
+                    transaction.commit();
+                } catch (EndIteration e) {
+                    transaction.commit();
+                    throw e;
+                } catch (Exception e) {
+                    transaction.rollback();
+                    break;
                 }
-                session.flush();
-                session.clear();
-                count += list.size();
-                System.out.println(count);
             }
-            transaction.commit();
         } catch (EndIteration e) {
-            transaction.commit();
         } catch (Exception e) {
             e.printStackTrace();
-            transaction.rollback();
         }
     }
 }

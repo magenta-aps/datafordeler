@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 @Table(name = CprPlugin.DEBUG_TABLE_PREFIX + "cpr_person_entity", indexes = {
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + "cpr_person_identification", columnList = PersonEntity.DB_FIELD_IDENTIFICATION, unique = true),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + "cpr_person_personnummer", columnList = PersonEntity.DB_FIELD_CPR_NUMBER, unique = true),
-//        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonEntity.TABLE_NAME + PersonEntity.DB_FIELD_DAFO_UPDATED, columnList = PersonEntity.DB_FIELD_DAFO_UPDATED),
+        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonEntity.TABLE_NAME + PersonEntity.DB_FIELD_DAFO_UPDATED, columnList = PersonEntity.DB_FIELD_DAFO_UPDATED),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonEntity.TABLE_NAME + PersonEntity.DB_FIELD_DAFO_UPDATED+"_new", columnList = PersonEntity.DB_FIELD_DAFO_UPDATED+"_new")
 })
 public class PersonEntity extends CprRecordEntity {
@@ -948,6 +948,11 @@ public class PersonEntity extends CprRecordEntity {
 
             if (newItem.line == null || set.stream().anyMatch(item -> StringUtils.equals(newItem.line, item.line))) {
                 //If this specific line with excatcly the same information has allready been read it should be ignored
+                return false;
+            }
+
+            int newItemHashcode = newItem.hashCode();
+            if (set.stream().anyMatch(item -> item.hashCode() == newItemHashcode)) {
                 return false;
             }
 

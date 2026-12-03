@@ -190,13 +190,16 @@ public abstract class FtpCommunicator implements Communicator {
             String[] list = ftpClient.listNames();
             List<String> remotePaths = Arrays.asList(list);
             remotePaths.sort(Comparator.naturalOrder());
+            System.out.println("Found "+remotePaths.size()+" files");
             List<String> downloadPaths = this.filterFilesToDownload(remotePaths);
+            System.out.println("Found "+downloadPaths.size()+" files to download");
 
             ArrayList<File> currentFiles = new ArrayList<>();
             for (String path : downloadPaths) {
                 String fileName = path.substring(path.lastIndexOf('/') + 1);
-                File outputFile = Files.createFile(Paths.get(localCopyFolder.toString(), fileName)).toFile();
-                log.info("Downloading " + path + " to " + outputFile.getAbsolutePath());
+                Path outputPath = Paths.get(localCopyFolder.toString(), fileName);
+                log.info("Downloading " + path + " to " + outputPath);
+                File outputFile = Files.createFile(outputPath).toFile();
                 ftpClient.download(path, outputFile);
                 currentFiles.add(outputFile);
             }
