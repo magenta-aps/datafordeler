@@ -63,7 +63,7 @@ public class InterruptedPull extends DatabaseEntry implements MigrateModel {
     private OffsetDateTime startTimeNew;
 
     public OffsetDateTime getStartTime() {
-        return this.startTimeNew;
+        return this.startTime;
     }
 
     public void setStartTime(OffsetDateTime startTime) {
@@ -79,7 +79,7 @@ public class InterruptedPull extends DatabaseEntry implements MigrateModel {
     private OffsetDateTime interruptTimeNew;
 
     public OffsetDateTime getInterruptTime() {
-        return this.interruptTimeNew;
+        return this.interruptTime;
     }
 
     public void setInterruptTime(OffsetDateTime interruptTime) {

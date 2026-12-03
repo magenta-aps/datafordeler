@@ -129,54 +129,6 @@ public class FapiTest {
 //            System.out.println("jsonBody: "+objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(jsonBody));
 
 
-/*
-            ResponseEntity<String> resp = this.restTemplate.exchange(
-                    "/demo/postnummer/1/rest/" + uuid.toString()+"?registreringFra="+veryEarly,
-                    HttpMethod.GET, httpEntity, String.class
-            );
-            Assertions.assertEquals(200, resp.getStatusCode().value());
-            JsonNode jsonBody = objectMapper.readTree(resp.getBody());
-
-
-
-            Assertions.assertNotNull(jsonBody);
-
-            JsonNode firstResult = jsonBody.get("results").get(0);
-            System.out.println(firstResult);
-            Assertions.assertEquals(uuid.toString(), firstResult.findValue("uuid").asText());
-            JsonNode registrations = jsonBody.get("results").get(0).get("registreringer");
-
-            System.out.println("registrations: " + registrations);
-
-            Assertions.assertTrue(registrations.isArray());
-            Assertions.assertEquals(2, registrations.size());
-
-            JsonNode registration1 = registrations.get(0);
-            Assertions.assertNotNull(registration1);
-
-            Assertions.assertTrue(OffsetDateTime.parse("2017-02-21T16:02:50+01:00").isEqual(OffsetDateTime.parse(registration1.get("registreringFra").asText())));
-
-            JsonNode registration2 = registrations.get(1);
-            Assertions.assertNotNull(registration2);
-            Assertions.assertTrue(OffsetDateTime.parse("2017-05-01T16:06:22+02:00").isEqual(OffsetDateTime.parse(registration2.get("registreringFra").asText())));
-            Assertions.assertTrue(registration2.get("registreringTil").isNull());
-
-            // Restrict on registrationFromBefore
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2}}, "2017-06-01T00:00:00+00:00", veryLate, veryEarly, veryLate);
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2, 2}}, "2017-05-01T15:06:22+01:00", veryLate, veryEarly, veryLate);
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2, 2}}, "2017-05-01T15:06:21+01:00", veryLate, veryEarly, veryLate);
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2, 2}}, "2017-05-01T15:06:21+01:00", "2017-05-01T15:06:23+01:00", veryEarly, veryLate);
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2}}, "2017-05-15T00:00:00+01:00", "2017-06-01T00:00:00+01:00", veryEarly, veryLate);
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2, 2}}, "2017-05-01T15:06:21+01:00", veryLate, "2016-06-01T00:00:00+01:00", "2019-06-01T00:00:00+01:00");
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{1, 1}}, "2017-05-01T15:06:21+01:00", veryLate, "2017-06-01T00:00:00+01:00", "2017-07-01T00:00:00+01:00");
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{}}, "2017-05-01T15:06:21+01:00", veryLate, "2014-06-01T00:00:00+01:00", "2015-06-01T00:00:00+01:00");
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{2}}, veryEarly, "2017-04-01T15:06:21+01:00", "2016-06-01T00:00:00+01:00", "2019-06-01T00:00:00+01:00");
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{1}}, veryEarly, "2017-04-01T15:06:21+01:00", "2016-06-01T00:00:00+01:00", "2017-06-01T00:00:00+01:00");
-
-            // Use current timestamp
-            String now = OffsetDateTime.now().toString();
-            this.testRegistrationFilter("/demo/postnummer/1/rest/" + uuid, new int[][]{{1}}, now, now, now, now);
-*/
         } finally {
             this.removeTestObject(uuid);
         }
