@@ -57,6 +57,9 @@ public class PituDafoUserDetails extends DafoUserDetails {
         this.serverSubject = headers.get(HEADER_SSL_SERVER_SUBJECT_DN_OU);
         this.verify = headers.get(HEADER_SSL_CLIENT_VERIFY);
         this.pituClient = headers.get(HEADER_PITU_CLIENT);
+        for (String name : headers.keySet()) {
+            System.out.println(name+" = "+headers.get(name));
+        }
 
         String sslClientCertInfo = headers.get(HEADER_SSL_CLIENT_CERT_INFO);
         if (sslClientCertInfo != null) {
