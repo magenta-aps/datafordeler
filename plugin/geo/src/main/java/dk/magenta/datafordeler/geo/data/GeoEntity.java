@@ -67,7 +67,7 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     private OffsetDateTime creationDateNew;
 
     public OffsetDateTime getCreationDate() {
-        return this.creationDateNew;
+        return this.creationDate;
     }
 
     @JsonProperty(value = "CreationDate")
@@ -90,7 +90,7 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     private OffsetDateTime editDateNew;
 
     public OffsetDateTime getEditDate() {
-        return this.editDateNew;
+        return this.editDate;
     }
 
     @JsonProperty(value = "EditDate")
@@ -116,7 +116,7 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
 
     @JsonProperty(value = IO_FIELD_DAFO_UPDATED)
     public OffsetDateTime getDafoUpdated() {
-        return this.dafoUpdatedNew;
+        return this.dafoUpdated;
     }
 
     public void setDafoUpdated(OffsetDateTime dafoUpdated) {

@@ -63,12 +63,12 @@ public abstract class DemoBitemporalRecord extends DatabaseEntry implements Mono
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
     public OffsetDateTime getRegistrationFrom() {
-        return this.registrationFromNew;
+        return this.registrationFrom;
     }
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
     public void setRegistrationFrom(OffsetDateTime registrationFrom) {
-        this.registrationFromNew = registrationFrom;
+        this.registrationFrom = this.registrationFromNew = registrationFrom;
     }
 
 
@@ -83,12 +83,12 @@ public abstract class DemoBitemporalRecord extends DatabaseEntry implements Mono
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
     public OffsetDateTime getRegistrationTo() {
-        return this.registrationToNew;
+        return this.registrationTo;
     }
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
     public void setRegistrationTo(OffsetDateTime registrationTo) {
-        this.registrationToNew = registrationTo;
+        this.registrationTo = this.registrationToNew = registrationTo;
     }
 
 
@@ -106,12 +106,12 @@ public abstract class DemoBitemporalRecord extends DatabaseEntry implements Mono
 
     @JsonProperty(value = IO_FIELD_EFFECT_FROM)
     public OffsetDateTime getEffectFrom() {
-        return this.effectFromNew;
+        return this.effectFrom;
     }
 
     @JsonProperty(value = IO_FIELD_EFFECT_FROM)
     public void setEffectFrom(OffsetDateTime effectFrom) {
-        this.effectFromNew = effectFrom;
+        this.effectFrom = this.effectFromNew = effectFrom;
     }
 
 
@@ -125,12 +125,12 @@ public abstract class DemoBitemporalRecord extends DatabaseEntry implements Mono
 
     @JsonProperty(value = IO_FIELD_EFFECT_TO)
     public OffsetDateTime getEffectTo() {
-        return this.effectToNew;
+        return this.effectTo;
     }
 
     @JsonProperty(value = IO_FIELD_EFFECT_TO)
     public void setEffectTo(OffsetDateTime effectTo) {
-        this.effectToNew = effectTo;
+        this.effectTo = this.effectToNew = effectTo;
     }
 
     @Override
@@ -151,7 +151,7 @@ public abstract class DemoBitemporalRecord extends DatabaseEntry implements Mono
 
     @JsonProperty(value = IO_FIELD_UPDATED)
     public OffsetDateTime getDafoUpdated() {
-        return this.dafoUpdatedNew;
+        return this.dafoUpdated;
     }
 
     @Override

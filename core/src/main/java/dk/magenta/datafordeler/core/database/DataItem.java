@@ -96,7 +96,7 @@ public abstract class DataItem<V extends Effect, D extends DataItem> extends Dat
     private OffsetDateTime lastUpdatedNew;
 
     public OffsetDateTime getLastUpdated() {
-        return this.lastUpdatedNew;
+        return this.lastUpdated;
     }
 
     public void setLastUpdated(OffsetDateTime lastUpdated) {

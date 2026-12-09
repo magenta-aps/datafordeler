@@ -43,7 +43,7 @@ public abstract class CvrRecord extends DatabaseEntry {
     // @JsonProperty(value = IO_FIELD_DAFO_UPDATED)
     @JsonIgnore
     public OffsetDateTime getDafoUpdated() {
-        return this.dafoUpdatedNew;
+        return this.dafoUpdated;
     }
 
     public void setDafoUpdated(OffsetDateTime dafoUpdated) {

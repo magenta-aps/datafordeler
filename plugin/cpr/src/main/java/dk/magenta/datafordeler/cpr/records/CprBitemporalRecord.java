@@ -42,7 +42,7 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
 
     @JsonProperty(value = IO_FIELD_EFFECT_FROM)
     public OffsetDateTime getEffectFrom() {
-        return this.effectFromNew;
+        return this.effectFrom;
     }
 
     public void setEffectFrom(OffsetDateTime effectFrom) {
@@ -75,7 +75,7 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
 
     @JsonProperty(value = IO_FIELD_EFFECT_TO)
     public OffsetDateTime getEffectTo() {
-        return this.effectToNew;
+        return this.effectTo;
     }
 
     public void setEffectTo(OffsetDateTime effectTo) {

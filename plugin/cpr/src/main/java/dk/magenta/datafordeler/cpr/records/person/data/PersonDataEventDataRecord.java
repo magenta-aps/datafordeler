@@ -67,7 +67,7 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
 
 
     public OffsetDateTime getTimestamp() {
-        return timestampNew;
+        return timestamp;
     }
 
     public static final String DB_FIELD_FIELD = "field";

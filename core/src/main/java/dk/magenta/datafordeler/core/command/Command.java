@@ -48,11 +48,13 @@ public final class Command extends DatabaseEntry implements Configuration, Migra
     private String issuer;
 
     @Column
+    @JsonProperty("received")
     private OffsetDateTime received;
 
     @Column(nullable = true)
-    @JsonProperty("received")
     private OffsetDateTime receivedNew;
+
+
 
     @Column
     private OffsetDateTime handled;
@@ -124,19 +126,19 @@ public final class Command extends DatabaseEntry implements Configuration, Migra
     }
 
     public OffsetDateTime getReceived() {
-        return receivedNew;
+        return received;
     }
 
     public void setReceived() {
-        this.receivedNew = OffsetDateTime.now();
+        this.received = this.receivedNew = OffsetDateTime.now();
     }
 
     public OffsetDateTime getHandled() {
-        return handledNew;
+        return handled;
     }
 
     public void setHandled() {
-        this.handledNew = OffsetDateTime.now();
+        this.handled = this.handledNew = OffsetDateTime.now();
     }
 
     public Status getStatus() {

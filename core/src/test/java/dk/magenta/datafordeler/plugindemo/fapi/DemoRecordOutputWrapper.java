@@ -52,7 +52,7 @@ public class DemoRecordOutputWrapper extends RecordOutputWrapper<DemoEntityRecor
         private JsonNode prepareNode(String key, JsonNode node) {
             if (node instanceof ObjectNode) {
                 ObjectNode objectNode = (ObjectNode) node;
-                objectNode.remove(DemoRecordOutputWrapper.this.getRemoveFieldNames(    Mode.LEGACY    ));
+                objectNode.remove(DemoRecordOutputWrapper.this.getRemoveFieldNames(Mode.LEGACY));
                 if (objectNode.size() == 1 && this.trySingle.contains(key)) {
                     return objectNode.get(objectNode.fieldNames().next());
                 }

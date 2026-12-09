@@ -61,7 +61,7 @@ public class CompanyDataEventRecord extends CvrNontemporalRecord implements Migr
 
 
     public OffsetDateTime getTimestamp() {
-        return this.timestampNew;
+        return this.timestamp;
     }
 
     public static final String DB_FIELD_FIELD = "field";
