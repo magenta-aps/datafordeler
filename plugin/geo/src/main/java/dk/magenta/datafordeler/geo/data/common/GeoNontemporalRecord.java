@@ -51,7 +51,7 @@ public abstract class GeoNontemporalRecord<E extends GeoEntity> extends Database
 
     @JsonProperty(value = IO_FIELD_UPDATED)
     public OffsetDateTime getDafoUpdated() {
-        return this.dafoUpdatedNew;
+        return this.dafoUpdated;
     }
 
     @JsonProperty(value = IO_FIELD_UPDATED)

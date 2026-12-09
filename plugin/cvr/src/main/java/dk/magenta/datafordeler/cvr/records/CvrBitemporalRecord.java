@@ -25,10 +25,8 @@ import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
 @MappedSuperclass
 public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implements Comparable<CvrBitemporalRecord> {
 
-//    public static final String FILTERLOGIC_REGISTRATIONFROM_AFTER = "(" + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED + " >= :" + Monotemporal.FILTERPARAM_REGISTRATIONFROM_AFTER + ")";
-//    public static final String FILTERLOGIC_REGISTRATIONFROM_BEFORE = "(" + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED + " < :" + Monotemporal.FILTERPARAM_REGISTRATIONFROM_BEFORE + " OR " + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED + " is null)";
-    public static final String FILTERLOGIC_REGISTRATIONFROM_AFTER = "(" + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED+"New" + " >= :" + Monotemporal.FILTERPARAM_REGISTRATIONFROM_AFTER + ")";
-    public static final String FILTERLOGIC_REGISTRATIONFROM_BEFORE = "(" + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED+"New" + " < :" + Monotemporal.FILTERPARAM_REGISTRATIONFROM_BEFORE + " OR " + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED+"New" + " is null)";
+    public static final String FILTERLOGIC_REGISTRATIONFROM_AFTER = "(" + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED + " >= :" + Monotemporal.FILTERPARAM_REGISTRATIONFROM_AFTER + ")";
+    public static final String FILTERLOGIC_REGISTRATIONFROM_BEFORE = "(" + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED + " < :" + Monotemporal.FILTERPARAM_REGISTRATIONFROM_BEFORE + " OR " + CvrBitemporalRecord.DB_FIELD_LAST_UPDATED + " is null)";
     public static final String FILTERLOGIC_REGISTRATIONTO_AFTER = "";
     public static final String FILTERLOGIC_REGISTRATIONTO_BEFORE = "";
 
@@ -79,7 +77,7 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
 
     @JsonProperty(value = IO_FIELD_LAST_UPDATED)
     public OffsetDateTime getLastUpdated() {
-        return this.lastUpdatedNew;
+        return this.lastUpdated;
     }
 
     public void setLastUpdated(OffsetDateTime lastUpdated) {
@@ -110,7 +108,7 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
 
     @JsonIgnore
     public OffsetDateTime getLastLoaded() {
-        return this.lastLoadedNew;
+        return this.lastLoaded;
     }
 
     public void setLastLoaded(OffsetDateTime lastLoaded) {
@@ -121,7 +119,7 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
 
     @JsonIgnore
     public OffsetDateTime getRegistrationFrom() {
-        return (this.lastUpdatedNew != null) ? this.lastUpdatedNew : this.lastLoadedNew;
+        return (this.lastUpdated != null) ? this.lastUpdated : this.lastLoaded;
     }
 
     public void setRegistrationFrom(OffsetDateTime offsetDateTime) {
@@ -193,7 +191,7 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
 
     @JsonIgnore
     public OffsetDateTime getRegistrationTo() {
-        return this.registrationToNew;
+        return this.registrationTo;
     }
 
     public void setRegistrationTo(OffsetDateTime registrationTo) {

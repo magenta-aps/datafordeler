@@ -38,7 +38,7 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
     public OffsetDateTime getRegistrationFrom() {
-        return this.registrationFromNew;
+        return this.registrationFrom;
     }
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
@@ -60,7 +60,7 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
     public OffsetDateTime getRegistrationTo() {
-        return this.registrationToNew;
+        return this.registrationTo;
     }
 
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)

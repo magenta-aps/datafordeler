@@ -212,7 +212,7 @@ public abstract class CprNontemporalRecord<E extends CprRecordEntity, S extends 
 
     @JsonProperty(value = IO_FIELD_UPDATED)
     public OffsetDateTime getDafoUpdated() {
-        return this.dafoUpdatedNew;
+        return this.dafoUpdated;
     }
 
     @Override

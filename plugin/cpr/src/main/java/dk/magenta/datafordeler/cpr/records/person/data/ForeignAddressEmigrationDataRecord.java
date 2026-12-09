@@ -105,7 +105,7 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
         this.emigrationRegistrationNew = emigrationRegistration;
     }
     public OffsetDateTime getEmigrationRegistration() {
-        return this.emigrationRegistrationNew;
+        return this.emigrationRegistration;
     }
 
 
@@ -121,7 +121,7 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
 
     @JsonProperty(value = IO_FIELD_RETURN_REGISTRATION)
     public OffsetDateTime getImmigrationRegistration() {
-        return this.immigrationRegistrationNew;
+        return this.immigrationRegistration;
     }
 
     @JsonProperty(value = IO_FIELD_RETURN_REGISTRATION)
@@ -145,7 +145,7 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
 
     @Override
     public boolean hasData() {
-        return this.immigrationCountryCode != 0 || this.emigrationCountryCode != 0 || this.immigrationRegistrationNew != null || this.emigrationRegistrationNew != null;
+        return this.immigrationCountryCode != 0 || this.emigrationCountryCode != 0 || this.immigrationRegistration != null || this.emigrationRegistration != null;
     }
 
     @Override

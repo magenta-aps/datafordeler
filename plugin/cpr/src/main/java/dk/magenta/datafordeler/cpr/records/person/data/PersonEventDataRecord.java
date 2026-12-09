@@ -64,7 +64,7 @@ public class PersonEventDataRecord extends CprRecordEntity implements MigrateMod
     }
 
     public OffsetDateTime getTimestamp() {
-        return this.timestampNew;
+        return this.timestamp;
     }
 
     public static final String DB_FIELD_TIMESTAMP = "timestamp";
