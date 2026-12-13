@@ -60,6 +60,7 @@ public class PituDafoUserDetails extends DafoUserDetails {
 
         String sslClientCertInfo = headers.get(HEADER_SSL_CLIENT_CERT_INFO);
         if (sslClientCertInfo != null && !sslClientCertInfo.isBlank()) {
+            System.out.println("sslClientCertInfo: '"+sslClientCertInfo+"'");
             Map<String, String> parsedSSLClientCertInfo = PituDafoUserDetails.parseSSLClientCertInfo(sslClientCertInfo);
             clientSubject = parsedSSLClientCertInfo.get("Subject");
             nameQualifier = parsedSSLClientCertInfo.get("Issuer");
@@ -67,6 +68,8 @@ public class PituDafoUserDetails extends DafoUserDetails {
                 this.verify = "SUCCESS";
             }
         }
+        System.out.println("got subject: "+clientSubject);
+        System.out.println("got nameQualifier: "+nameQualifier);
         this.clientSubject = clientSubject;
         this.nameQualifier = nameQualifier;
 
