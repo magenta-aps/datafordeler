@@ -108,12 +108,6 @@ public class DafoUserManager {
 
         if (!samlOnly) {
 
-            System.out.println("Headers:");
-            for (Iterator<String> it = request.getHeaderNames().asIterator(); it.hasNext(); ) {
-                String name = it.next();
-                System.out.println("    "+name+" = "+request.getHeader(name));
-            }
-
             String sslClientCertInfo = request.getHeader(PituDafoUserDetails.HEADER_SSL_CLIENT_CERT_INFO);
 
             String sslClientSubjectDN;
@@ -130,7 +124,7 @@ public class DafoUserManager {
                 sslClientIssuerDN = request.getHeader(PituDafoUserDetails.HEADER_SSL_CLIENT_ISSUER_DN);
             }
 
-            if (sslClientSubjectDN != null && sslClientIssuerDN != null) {
+            if (sslClientSubjectDN != null && !sslClientSubjectDN.isBlank() && sslClientIssuerDN != null && !sslClientIssuerDN.isBlank()) {
                 if (!this.pituSDNWhitelist.contains(sslClientSubjectDN)) {
                     throw new InvalidCertificateException(PituDafoUserDetails.HEADER_SSL_CLIENT_SUBJECT_DN + " \"" + sslClientSubjectDN + "\" is not whitelisted");
                 }
