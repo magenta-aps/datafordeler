@@ -15,10 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Enumeration;
-import java.util.HashSet;
-import java.util.Map;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 /**
@@ -110,6 +107,12 @@ public class DafoUserManager {
         }
 
         if (!samlOnly) {
+
+            System.out.println("Headers:");
+            for (Iterator<String> it = request.getHeaderNames().asIterator(); it.hasNext(); ) {
+                String name = it.next();
+                System.out.println("    "+name+" = "+request.getHeader(name));
+            }
 
             String sslClientCertInfo = request.getHeader(PituDafoUserDetails.HEADER_SSL_CLIENT_CERT_INFO);
 
