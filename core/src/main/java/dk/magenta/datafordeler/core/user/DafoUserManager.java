@@ -119,7 +119,7 @@ public class DafoUserManager {
             String sslClientSubjectDN;
             String sslClientIssuerDN;
 
-            if (sslClientCertInfo != null) {
+            if (sslClientCertInfo != null && !sslClientCertInfo.isBlank()) {
                 Map<String, String> parsedSSLClientCertInfo = PituDafoUserDetails.parseSSLClientCertInfo(sslClientCertInfo);
                 sslClientSubjectDN = parsedSSLClientCertInfo.get("Subject");
                 sslClientIssuerDN = parsedSSLClientCertInfo.get("Issuer");
