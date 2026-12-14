@@ -15,10 +15,7 @@ import org.springframework.beans.factory.annotation.Value;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Enumeration;
-import java.util.HashSet;
-import java.util.Map;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 /**
@@ -116,7 +113,7 @@ public class DafoUserManager {
             String sslClientSubjectDN;
             String sslClientIssuerDN;
 
-            if (sslClientCertInfo != null) {
+            if (sslClientCertInfo != null && !sslClientCertInfo.isBlank()) {
                 Map<String, String> parsedSSLClientCertInfo = PituDafoUserDetails.parseSSLClientCertInfo(sslClientCertInfo);
                 sslClientSubjectDN = parsedSSLClientCertInfo.get("Subject");
                 sslClientIssuerDN = parsedSSLClientCertInfo.get("Issuer");
@@ -127,7 +124,7 @@ public class DafoUserManager {
                 sslClientIssuerDN = request.getHeader(PituDafoUserDetails.HEADER_SSL_CLIENT_ISSUER_DN);
             }
 
-            if (sslClientSubjectDN != null && sslClientIssuerDN != null) {
+            if (sslClientSubjectDN != null && !sslClientSubjectDN.isBlank() && sslClientIssuerDN != null && !sslClientIssuerDN.isBlank()) {
                 if (!this.pituSDNWhitelist.contains(sslClientSubjectDN)) {
                     throw new InvalidCertificateException(PituDafoUserDetails.HEADER_SSL_CLIENT_SUBJECT_DN + " \"" + sslClientSubjectDN + "\" is not whitelisted");
                 }

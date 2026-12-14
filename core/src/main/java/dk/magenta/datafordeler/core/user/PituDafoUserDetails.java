@@ -59,7 +59,7 @@ public class PituDafoUserDetails extends DafoUserDetails {
         this.pituClient = headers.get(HEADER_PITU_CLIENT);
 
         String sslClientCertInfo = headers.get(HEADER_SSL_CLIENT_CERT_INFO);
-        if (sslClientCertInfo != null) {
+        if (sslClientCertInfo != null && !sslClientCertInfo.isBlank()) {
             Map<String, String> parsedSSLClientCertInfo = PituDafoUserDetails.parseSSLClientCertInfo(sslClientCertInfo);
             clientSubject = parsedSSLClientCertInfo.get("Subject");
             nameQualifier = parsedSSLClientCertInfo.get("Issuer");
