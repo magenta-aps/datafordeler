@@ -1,14 +1,11 @@
 package dk.magenta.datafordeler.core.database;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import dk.magenta.datafordeler.core.util.Equality;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 
 import java.time.OffsetDateTime;
 import java.util.List;
-
-import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
 
 /**
  * Storage of how we got a piece of data into the system, ie. source, date, ...
@@ -22,7 +19,6 @@ public class RecordData extends DatabaseEntry implements Comparable<RecordData> 
 
     public RecordData(OffsetDateTime timestamp) {
         this.timestamp = timestamp;
-        this.timestampNew = timestamp;
     }
 
     @ManyToOne
@@ -43,11 +39,6 @@ public class RecordData extends DatabaseEntry implements Comparable<RecordData> 
     public OffsetDateTime getTimestamp() {
         return this.timestamp;
     }
-
-    @JsonIgnore
-    @Column(name="timestamp"+"_new")
-    private OffsetDateTime timestampNew;
-
 
     @Lob
     @Column
@@ -79,7 +70,7 @@ public class RecordData extends DatabaseEntry implements Comparable<RecordData> 
     }
 
     public void updateTimestamp() {
-        this.timestamp = this.timestampNew;
+
     }
 
     public static List<String> updateFields() {

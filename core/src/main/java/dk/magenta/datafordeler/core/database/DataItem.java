@@ -91,21 +91,16 @@ public abstract class DataItem<V extends Effect, D extends DataItem> extends Dat
     @Column(name = DB_FIELD_LAST_UPDATED)
     private OffsetDateTime lastUpdated;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_LAST_UPDATED+"_new")
-    private OffsetDateTime lastUpdatedNew;
-
     public OffsetDateTime getLastUpdated() {
         return this.lastUpdated;
     }
 
     public void setLastUpdated(OffsetDateTime lastUpdated) {
         this.lastUpdated = lastUpdated;
-        this.lastUpdatedNew = lastUpdated;
     }
 
     public void setUpdated(OffsetDateTime lastUpdated) {
-        if (this.lastUpdatedNew == null || (lastUpdated != null && lastUpdated.isAfter(this.lastUpdatedNew))) {
+        if (this.lastUpdated == null || (lastUpdated != null && lastUpdated.isAfter(this.lastUpdated))) {
             this.setLastUpdated(lastUpdated);
         }
     }
@@ -168,7 +163,7 @@ public abstract class DataItem<V extends Effect, D extends DataItem> extends Dat
     public abstract void forceLoad(Session session);
 
     public void updateTimestamp() {
-        this.lastUpdated = this.lastUpdatedNew;
+
     }
 
     public static List<String> updateFields() {

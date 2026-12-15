@@ -24,13 +24,9 @@ import java.util.Objects;
 @Table(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME, indexes = {
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalPersonRecord.DB_FIELD_ENTITY, columnList = CprBitemporalPersonRecord.DB_FIELD_ENTITY + DatabaseEntry.REF),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_REGISTRATION_FROM, columnList = CprBitemporalRecord.DB_FIELD_REGISTRATION_FROM),
-        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_REGISTRATION_FROM+"_new", columnList = CprBitemporalRecord.DB_FIELD_REGISTRATION_FROM+"_new"),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_REGISTRATION_TO, columnList = CprBitemporalRecord.DB_FIELD_REGISTRATION_TO),
-        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_REGISTRATION_TO+"_new", columnList = CprBitemporalRecord.DB_FIELD_REGISTRATION_TO+"_new"),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_EFFECT_FROM, columnList = CprBitemporalRecord.DB_FIELD_EFFECT_FROM),
-        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_EFFECT_FROM+"_new", columnList = CprBitemporalRecord.DB_FIELD_EFFECT_FROM+"_new"),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_EFFECT_TO, columnList = CprBitemporalRecord.DB_FIELD_EFFECT_TO),
-        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_EFFECT_TO+"_new", columnList = CprBitemporalRecord.DB_FIELD_EFFECT_TO+"_new"),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_CORRECTION_OF, columnList = CprBitemporalRecord.DB_FIELD_CORRECTION_OF + DatabaseEntry.REF),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + ForeignAddressEmigrationDataRecord.TABLE_NAME + CprBitemporalRecord.DB_FIELD_REPLACED_BY, columnList = CprBitemporalRecord.DB_FIELD_REPLACED_BY + DatabaseEntry.REF)
 })
@@ -95,14 +91,9 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
     @Column(name = DB_FIELD_EXIT_REGISTRATION)
     private OffsetDateTime emigrationRegistration;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_EXIT_REGISTRATION+"_new")
-    private OffsetDateTime emigrationRegistrationNew;
-
     @JsonProperty(value = IO_FIELD_EXIT_REGISTRATION)
     public void setEmigrationRegistration(OffsetDateTime emigrationRegistration) {
         this.emigrationRegistration = emigrationRegistration;
-        this.emigrationRegistrationNew = emigrationRegistration;
     }
     public OffsetDateTime getEmigrationRegistration() {
         return this.emigrationRegistration;
@@ -115,10 +106,6 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
     @Column(name = DB_FIELD_RETURN_REGISTRATION)
     private OffsetDateTime immigrationRegistration;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_RETURN_REGISTRATION+"_new")
-    private OffsetDateTime immigrationRegistrationNew;
-
     @JsonProperty(value = IO_FIELD_RETURN_REGISTRATION)
     public OffsetDateTime getImmigrationRegistration() {
         return this.immigrationRegistration;
@@ -127,7 +114,6 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
     @JsonProperty(value = IO_FIELD_RETURN_REGISTRATION)
     public void setImmigrationRegistration(OffsetDateTime immigrationRegistration) {
         this.immigrationRegistration = immigrationRegistration;
-        this.immigrationRegistrationNew = immigrationRegistration;
     }
 
 
@@ -160,12 +146,6 @@ public class ForeignAddressEmigrationDataRecord extends CprBitemporalPersonRecor
         clone.emigrationCountryCode = this.emigrationCountryCode;
         CprBitemporalRecord.copy(this, clone);
         return clone;
-    }
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.emigrationRegistration = this.emigrationRegistrationNew;
-        this.immigrationRegistration = this.immigrationRegistrationNew;
     }
 
     public static List<String> updateFields() {

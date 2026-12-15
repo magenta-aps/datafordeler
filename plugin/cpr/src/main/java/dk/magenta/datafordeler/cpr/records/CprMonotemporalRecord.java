@@ -32,10 +32,6 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
     @Column(name = DB_FIELD_REGISTRATION_FROM)
     protected OffsetDateTime registrationFrom;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_REGISTRATION_FROM+"_new")
-    protected OffsetDateTime registrationFromNew;
-
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
     public OffsetDateTime getRegistrationFrom() {
         return this.registrationFrom;
@@ -44,7 +40,6 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
     public void setRegistrationFrom(OffsetDateTime registrationFrom) {
         this.registrationFrom = registrationFrom;
-        this.registrationFromNew = registrationFrom;
     }
 
 
@@ -54,10 +49,6 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
     @Column(name = DB_FIELD_REGISTRATION_TO)
     protected OffsetDateTime registrationTo;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_REGISTRATION_TO+"_new")
-    protected OffsetDateTime registrationToNew;
-
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
     public OffsetDateTime getRegistrationTo() {
         return this.registrationTo;
@@ -66,7 +57,6 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
     public void setRegistrationTo(OffsetDateTime registrationTo) {
         this.registrationTo = registrationTo;
-        this.registrationToNew = registrationTo;
     }
 
 
@@ -112,14 +102,6 @@ public abstract class CprMonotemporalRecord<E extends CprRecordEntity, S extends
         CprNontemporalRecord.copy(from, to);
         to.registrationFrom = from.registrationFrom;
         to.registrationTo = from.registrationTo;
-        to.registrationFromNew = from.registrationFromNew;
-        to.registrationToNew = from.registrationToNew;
-    }
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.registrationFrom = this.registrationFromNew;
-        this.registrationTo = this.registrationToNew;
     }
 
     public static List<String> updateFields() {

@@ -36,10 +36,6 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
     @Column(name = DB_FIELD_EFFECT_FROM)
     private OffsetDateTime effectFrom;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_EFFECT_FROM+"_new")
-    private OffsetDateTime effectFromNew;
-
     @JsonProperty(value = IO_FIELD_EFFECT_FROM)
     public OffsetDateTime getEffectFrom() {
         return this.effectFrom;
@@ -47,7 +43,6 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
 
     public void setEffectFrom(OffsetDateTime effectFrom) {
         this.effectFrom = effectFrom;
-        this.effectFromNew = effectFrom;
     }
 
     public static final String DB_FIELD_EFFECT_FROM_UNCERTAIN = "effectFromUncertain";
@@ -69,10 +64,6 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
     @Column(name = DB_FIELD_EFFECT_TO)
     private OffsetDateTime effectTo;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_EFFECT_TO+"_new")
-    private OffsetDateTime effectToNew;
-
     @JsonProperty(value = IO_FIELD_EFFECT_TO)
     public OffsetDateTime getEffectTo() {
         return this.effectTo;
@@ -80,7 +71,6 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
 
     public void setEffectTo(OffsetDateTime effectTo) {
         this.effectTo = effectTo;
-        this.effectToNew = effectTo;
     }
 
     public static final String DB_FIELD_EFFECT_TO_UNCERTAIN = "effectToUncertain";
@@ -227,8 +217,6 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
         CprMonotemporalRecord.copy(from, to);
         to.effectFrom = from.effectFrom;
         to.effectTo = from.effectTo;
-        to.effectFromNew = from.effectFromNew;
-        to.effectToNew = from.effectToNew;
     }
 
     @Override
@@ -248,12 +236,6 @@ public abstract class CprBitemporalRecord<E extends CprRecordEntity, S extends C
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), this.getEffectFrom(), effectFromUncertain, this.getEffectTo(), effectToUncertain);
-    }
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.effectFrom = this.effectFromNew;
-        this.effectTo = this.effectToNew;
     }
 
     public static List<String> updateFields() {
