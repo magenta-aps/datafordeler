@@ -27,12 +27,8 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
     public static final String DB_FIELD_REGISTRATION_FROM = Monotemporal.DB_FIELD_REGISTRATION_FROM;
     public static final String IO_FIELD_REGISTRATION_FROM = Monotemporal.IO_FIELD_REGISTRATION_FROM;
     @Column(name = DB_FIELD_REGISTRATION_FROM)
-    private OffsetDateTime registrationFrom;
-
-    @JsonIgnore
     @JsonProperty(value = IO_FIELD_REGISTRATION_FROM)
-    @Column(name = DB_FIELD_REGISTRATION_FROM+"_new")
-    private OffsetDateTime registrationFromNew;
+    private OffsetDateTime registrationFrom;
 
 
     public OffsetDateTime getRegistrationFrom() {
@@ -41,7 +37,6 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
 
     public void setRegistrationFrom(OffsetDateTime registrationFrom) {
         this.registrationFrom = registrationFrom;
-        this.registrationFromNew = registrationFrom;
     }
 
     public void setRegistrationFrom(long registrationFrom) {
@@ -55,11 +50,8 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
     public static final String DB_FIELD_REGISTRATION_TO = Monotemporal.DB_FIELD_REGISTRATION_TO;
     public static final String IO_FIELD_REGISTRATION_TO = Monotemporal.IO_FIELD_REGISTRATION_TO;
     @Column(name = DB_FIELD_REGISTRATION_TO)
-    private OffsetDateTime registrationTo;
-
     @JsonProperty(value = IO_FIELD_REGISTRATION_TO)
-    @Column(name = DB_FIELD_REGISTRATION_TO+"_new")
-    private OffsetDateTime registrationToNew;
+    private OffsetDateTime registrationTo;
 
     public OffsetDateTime getRegistrationTo() {
         return this.registrationTo;
@@ -67,7 +59,6 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
 
     public void setRegistrationTo(OffsetDateTime registrationTo) {
         this.registrationTo = registrationTo;
-        this.registrationToNew = registrationTo;
     }
 
     public void setRegistrationTo(long registrationTo) {
@@ -151,8 +142,6 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
         GeoNontemporalRecord.copy(from, to);
         to.registrationFrom = from.registrationFrom;
         to.registrationTo = from.registrationTo;
-        to.registrationFromNew = from.registrationFromNew;
-        to.registrationToNew = from.registrationToNew;
     }
 
     public void wire(Session session, WireCache wireCache) {
@@ -162,13 +151,6 @@ public class GeoMonotemporalRecord<E extends GeoEntity> extends GeoNontemporalRe
     @JsonIgnore
     public Monotemporality getMonotemporality() {
         return new Monotemporality(this.getRegistrationFrom(), this.getRegistrationTo());
-    }
-
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.registrationFrom = this.registrationFromNew;
-        this.registrationTo = this.registrationToNew;
     }
 
     public static List<String> updateFields() {

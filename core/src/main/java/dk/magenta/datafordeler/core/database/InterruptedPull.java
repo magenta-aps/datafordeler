@@ -59,24 +59,17 @@ public class InterruptedPull extends DatabaseEntry implements MigrateModel {
     @Column
     private OffsetDateTime startTime;
 
-    @Column(name="startTime"+"_new")
-    private OffsetDateTime startTimeNew;
-
     public OffsetDateTime getStartTime() {
         return this.startTime;
     }
 
     public void setStartTime(OffsetDateTime startTime) {
         this.startTime = startTime;
-        this.startTimeNew = startTime;
     }
 
 
     @Column
     private OffsetDateTime interruptTime;
-
-    @Column(name="interruptTime"+"_new")
-    private OffsetDateTime interruptTimeNew;
 
     public OffsetDateTime getInterruptTime() {
         return this.interruptTime;
@@ -138,8 +131,7 @@ public class InterruptedPull extends DatabaseEntry implements MigrateModel {
     }
 
     public void updateTimestamp() {
-        this.startTime = this.startTimeNew;
-        this.interruptTime = this.interruptTimeNew;
+
     }
 
     public static List<String> updateFields() {

@@ -45,10 +45,6 @@ public abstract class GeoNontemporalRecord<E extends GeoEntity> extends Database
     @Column(name = DB_FIELD_UPDATED)
     public OffsetDateTime dafoUpdated;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_UPDATED+"_new")
-    public OffsetDateTime dafoUpdatedNew;
-
     @JsonProperty(value = IO_FIELD_UPDATED)
     public OffsetDateTime getDafoUpdated() {
         return this.dafoUpdated;
@@ -57,12 +53,10 @@ public abstract class GeoNontemporalRecord<E extends GeoEntity> extends Database
     @JsonProperty(value = IO_FIELD_UPDATED)
     public void setDafoUpdated(OffsetDateTime dafoUpdated) {
         this.dafoUpdated = dafoUpdated;
-        this.dafoUpdatedNew = dafoUpdated;
     }
 
     protected static void copy(GeoNontemporalRecord from, GeoNontemporalRecord to) {
         to.dafoUpdated = from.dafoUpdated;
-        to.dafoUpdatedNew = from.dafoUpdatedNew;
     }
 
     public boolean equalData(Object o) {
@@ -71,8 +65,7 @@ public abstract class GeoNontemporalRecord<E extends GeoEntity> extends Database
 
 
     public void updateTimestamp() {
-//        this.dafoUpdatedNew = Bitemporal.fixOffsetOut(this.dafoUpdated);
-        this.dafoUpdated = this.dafoUpdatedNew;
+
     }
 
     public static List<String> updateFields() {

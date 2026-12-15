@@ -36,10 +36,6 @@ public abstract class CvrRecord extends DatabaseEntry {
     @Column(name = DB_FIELD_DAFO_UPDATED)
     protected OffsetDateTime dafoUpdated = null;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_DAFO_UPDATED+"_new")
-    protected OffsetDateTime dafoUpdatedNew = null;
-
     // @JsonProperty(value = IO_FIELD_DAFO_UPDATED)
     @JsonIgnore
     public OffsetDateTime getDafoUpdated() {
@@ -48,7 +44,6 @@ public abstract class CvrRecord extends DatabaseEntry {
 
     public void setDafoUpdated(OffsetDateTime dafoUpdated) {
         this.dafoUpdated = dafoUpdated;
-        this.dafoUpdatedNew = dafoUpdated;
     }
 
     public CvrRecord() {
@@ -104,7 +99,6 @@ public abstract class CvrRecord extends DatabaseEntry {
     }
 
     public void updateTimestamp() {
-        this.dafoUpdated = this.dafoUpdatedNew;
     }
 
     protected String debug_name() {

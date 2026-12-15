@@ -36,7 +36,6 @@ public class PersonEventDataRecord extends CprRecordEntity implements MigrateMod
         this.timestamp = timestamp;
         this.eventId = eventId;
         this.derived = derived;
-        this.timestampNew = timestamp;
     }
 
     public static final String DB_FIELD_ENTITY = "entity";
@@ -72,13 +71,8 @@ public class PersonEventDataRecord extends CprRecordEntity implements MigrateMod
     @JsonIgnore
     private OffsetDateTime timestamp;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_TIMESTAMP+"_new")
-    private OffsetDateTime timestampNew;
-
     public void setTimestamp(OffsetDateTime timestamp) {
         this.timestamp = timestamp;
-        this.timestampNew = timestamp;
     }
 
     public static final String DB_FIELD_EVENT = "eventId";
@@ -101,11 +95,6 @@ public class PersonEventDataRecord extends CprRecordEntity implements MigrateMod
     @Override
     public IdentifiedEntity getNewest(Collection<IdentifiedEntity> collection) {
         return null;
-    }
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.timestamp = this.timestampNew;
     }
 
     public static List<String> updateFields() {

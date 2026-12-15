@@ -37,7 +37,7 @@ public abstract class Effect<R extends Registration, V extends Effect, D extends
     protected R registration;
 
     @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    @Filter(name = DataItem.FILTER_RECORD_AFTER, condition = "(lastUpdatedNew > :" + DataItem.FILTERPARAM_RECORD_AFTER + ")")
+    @Filter(name = DataItem.FILTER_RECORD_AFTER, condition = "(lastUpdated > :" + DataItem.FILTERPARAM_RECORD_AFTER + ")")
     @JoinTable(
             joinColumns = @JoinColumn(name = "effects_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "dataitems_id", referencedColumnName = "id"),
@@ -120,17 +120,12 @@ public abstract class Effect<R extends Registration, V extends Effect, D extends
     @JsonProperty(value = IO_FIELD_EFFECT_FROM)
     private OffsetDateTime effectFrom;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_EFFECT_FROM+"_new", nullable = true, insertable = true, updatable = false)
-    private OffsetDateTime effectFromNew;
-
     public OffsetDateTime getEffectFrom() {
         return this.effectFrom;
     }
 
     public void setEffectFrom(OffsetDateTime effectFrom) {
         this.effectFrom = effectFrom;
-        this.effectFromNew = effectFrom;
     }
 
 
@@ -141,17 +136,12 @@ public abstract class Effect<R extends Registration, V extends Effect, D extends
     @Column(name = DB_FIELD_EFFECT_TO, nullable = true, insertable = true, updatable = false)
     private OffsetDateTime effectTo;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_EFFECT_TO+"_new", nullable = true, insertable = true, updatable = false)
-    private OffsetDateTime effectToNew;
-
     public OffsetDateTime getEffectTo() {
         return this.effectTo;
     }
 
     public void setEffectTo(OffsetDateTime effectTo) {
         this.effectTo = effectTo;
-        this.effectToNew = effectTo;
     }
 
 
@@ -287,8 +277,7 @@ public abstract class Effect<R extends Registration, V extends Effect, D extends
     }
 
     public void updateTimestamp() {
-        this.effectFrom = this.effectFromNew;
-        this.effectTo = this.effectToNew;
+
     }
 
     public static List<String> updateFields() {

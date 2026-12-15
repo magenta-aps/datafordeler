@@ -6,12 +6,9 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Index;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 
 import java.time.OffsetDateTime;
 import java.util.List;
-
-import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
 
 @Entity
 @Table(name = "ftp_pulled_file", indexes = {
@@ -30,7 +27,6 @@ public class FtpPulledFile extends DatabaseEntry implements MigrateModel {
         this.type = type;
         this.filename = filename;
         this.timestamp = OffsetDateTime.now();
-        this.timestampNew = OffsetDateTime.now();
     }
 
     @Column(name = DB_FIELD_TYPE)
@@ -42,11 +38,7 @@ public class FtpPulledFile extends DatabaseEntry implements MigrateModel {
     @Column(name = DB_FIELD_TIMESTAMP, nullable = true, updatable = true)
     private OffsetDateTime timestamp;
 
-    @Column(name = DB_FIELD_TIMESTAMP+"_new", nullable = true, updatable = true)
-    private OffsetDateTime timestampNew;
-
     public void updateTimestamp() {
-        this.timestamp = this.timestampNew;
     }
 
     public static List<String> updateFields() {
