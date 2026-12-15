@@ -71,10 +71,6 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
     @Column(name = DB_FIELD_LAST_UPDATED)
     private OffsetDateTime lastUpdated;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_LAST_UPDATED+"_new")
-    protected OffsetDateTime lastUpdatedNew;
-
     @JsonProperty(value = IO_FIELD_LAST_UPDATED)
     public OffsetDateTime getLastUpdated() {
         return this.lastUpdated;
@@ -91,7 +87,6 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
         // Hvis vi går væk fra datetime2 skal vi ændre tilbage til at der bare står
         // this.lastUpdated = lastUpdated
         this.lastUpdated = lastUpdated;
-        this.lastUpdatedNew = lastUpdated;
     }
 
 
@@ -103,10 +98,6 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
     private OffsetDateTime lastLoaded;
 
     @JsonIgnore
-    @Column(name = DB_FIELD_LAST_LOADED+"_new")
-    private OffsetDateTime lastLoadedNew;
-
-    @JsonIgnore
     public OffsetDateTime getLastLoaded() {
         return this.lastLoaded;
     }
@@ -114,7 +105,6 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
     public void setLastLoaded(OffsetDateTime lastLoaded) {
         // Samme som setLastUpdated
         this.lastLoaded = lastLoaded;
-        this.lastLoadedNew = lastLoaded;
     }
 
     @JsonIgnore
@@ -185,18 +175,12 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
     private OffsetDateTime registrationTo;
 
     @JsonIgnore
-    @Column(name="registrationTo"+"_new")
-    private OffsetDateTime registrationToNew;
-
-
-    @JsonIgnore
     public OffsetDateTime getRegistrationTo() {
         return this.registrationTo;
     }
 
     public void setRegistrationTo(OffsetDateTime registrationTo) {
         this.registrationTo = registrationTo;
-        this.registrationToNew = registrationTo;
     }
 
 
@@ -445,13 +429,6 @@ public abstract class CvrBitemporalRecord extends CvrNontemporalRecord implement
         clone.setEffectTo(this.getEffectTo());
         //clone.clonedFrom = this.getId();
         return clone;
-    }
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.lastUpdated = this.lastUpdatedNew;
-        this.lastLoaded = this.lastLoadedNew;
-        this.registrationTo = this.registrationToNew;
     }
 
     public static List<String> updateFields() {

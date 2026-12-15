@@ -62,10 +62,6 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     @Column(name = DB_FIELD_CREATION_DATE)
     private OffsetDateTime creationDate;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_CREATION_DATE+"_new")
-    private OffsetDateTime creationDateNew;
-
     public OffsetDateTime getCreationDate() {
         return this.creationDate;
     }
@@ -73,7 +69,6 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     @JsonProperty(value = "CreationDate")
     public void setCreationDate(OffsetDateTime creationDate) {
         this.creationDate = creationDate;
-        this.creationDateNew = creationDate;
     }
 
     @JsonProperty(value = "CreationDate")
@@ -85,10 +80,6 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     @Column(name = DB_FIELD_EDIT_DATE)
     private OffsetDateTime editDate;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_EDIT_DATE+"_new")
-    private OffsetDateTime editDateNew;
-
     public OffsetDateTime getEditDate() {
         return this.editDate;
     }
@@ -96,7 +87,6 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     @JsonProperty(value = "EditDate")
     public void setEditDate(OffsetDateTime editDate) {
         this.editDate = editDate;
-        this.editDateNew = editDate;
     }
 
     @JsonProperty(value = "EditDate")
@@ -110,10 +100,6 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
     @Column(name = DB_FIELD_DAFO_UPDATED)
     private OffsetDateTime dafoUpdated = null;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_DAFO_UPDATED+"_new")
-    private OffsetDateTime dafoUpdatedNew = null;
-
     @JsonProperty(value = IO_FIELD_DAFO_UPDATED)
     public OffsetDateTime getDafoUpdated() {
         return this.dafoUpdated;
@@ -121,7 +107,6 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
 
     public void setDafoUpdated(OffsetDateTime dafoUpdated) {
         this.dafoUpdated = dafoUpdated;
-        this.dafoUpdatedNew = dafoUpdated;
     }
 
 
@@ -165,9 +150,7 @@ public abstract class GeoEntity extends DatabaseEntry implements IdentifiedEntit
 
 
     public void updateTimestamp() {
-        this.creationDate = this.creationDateNew;
-        this.editDate = this.editDateNew;
-        this.dafoUpdated = this.dafoUpdatedNew;
+
     }
 
     public static List<String> updateFields() {

@@ -33,7 +33,6 @@ public class CompanyDataEventRecord extends CvrNontemporalRecord implements Migr
     public CompanyDataEventRecord(OffsetDateTime timestamp, String field, Long oldItem) {
         this.setDafoUpdated(OffsetDateTime.now());
         this.timestamp = timestamp;
-        this.timestampNew = timestamp;
         this.field = field;
         this.oldItem = oldItem;
     }
@@ -81,10 +80,6 @@ public class CompanyDataEventRecord extends CvrNontemporalRecord implements Migr
     @JsonIgnore
     private OffsetDateTime timestamp;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_TIMESTAMP+"_new")
-    private OffsetDateTime timestampNew;
-
     public static final String DB_FIELD_OLD_ITEM = "oldItem";
     @Column(name = DB_FIELD_OLD_ITEM)
     @JsonIgnore
@@ -108,7 +103,6 @@ public class CompanyDataEventRecord extends CvrNontemporalRecord implements Migr
 
     public void setTimestamp(OffsetDateTime timestamp) {
         this.timestamp = timestamp;
-        this.timestampNew = timestamp;
     }
 
     public Long getOldItem() {
@@ -137,11 +131,6 @@ public class CompanyDataEventRecord extends CvrNontemporalRecord implements Migr
         return Objects.hash(super.hashCode(), field, text, oldItem, timestamp, getDafoUpdated());
     }
 
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.dafoUpdated = this.dafoUpdatedNew;
-        this.timestamp = this.timestampNew;
-    }
     public static List<String> updateFields() {
         return Arrays.asList(DB_FIELD_TIMESTAMP, DB_FIELD_DAFO_UPDATED);
     }

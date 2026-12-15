@@ -1,17 +1,16 @@
 package dk.magenta.datafordeler.cpr.data;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import dk.magenta.datafordeler.core.database.*;
-import dk.magenta.datafordeler.core.migration.MigrateModel;
+import dk.magenta.datafordeler.core.database.DatabaseEntry;
+import dk.magenta.datafordeler.core.database.Identification;
+import dk.magenta.datafordeler.core.database.IdentifiedEntity;
+import dk.magenta.datafordeler.core.database.Nontemporal;
 import jakarta.persistence.*;
 import org.hibernate.Session;
 
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
-
-import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
 
 
 @MappedSuperclass
@@ -60,10 +59,6 @@ public abstract class CprRecordEntity extends DatabaseEntry implements Identifie
     @Column(name = DB_FIELD_DAFO_UPDATED)
     private OffsetDateTime dafoUpdated;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_DAFO_UPDATED+"_new")
-    private OffsetDateTime dafoUpdatedNew;
-
     @JsonProperty(value = IO_FIELD_DAFO_UPDATED)
     public OffsetDateTime getDafoUpdated() {
         return this.dafoUpdated;
@@ -71,11 +66,10 @@ public abstract class CprRecordEntity extends DatabaseEntry implements Identifie
 
     public void setDafoUpdated(OffsetDateTime dafoUpdated) {
         this.dafoUpdated = dafoUpdated;
-        this.dafoUpdatedNew = dafoUpdated;
     }
 
     public void updateTimestamp() {
-        this.dafoUpdated = this.dafoUpdatedNew;
+
     }
 
     public static List<String> updateFields() {

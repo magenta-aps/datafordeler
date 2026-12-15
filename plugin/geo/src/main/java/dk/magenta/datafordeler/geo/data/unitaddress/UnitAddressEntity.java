@@ -32,10 +32,6 @@ import java.util.*;
                 name = GeoPlugin.DEBUG_TABLE_PREFIX + UnitAddressEntity.TABLE_NAME + UnitAddressEntity.DB_FIELD_DAFO_UPDATED,
                 columnList = UnitAddressEntity.DB_FIELD_DAFO_UPDATED
         ),
-        @Index(
-                name = GeoPlugin.DEBUG_TABLE_PREFIX + UnitAddressEntity.TABLE_NAME + UnitAddressEntity.DB_FIELD_DAFO_UPDATED+"_new",
-                columnList = UnitAddressEntity.DB_FIELD_DAFO_UPDATED+"_new"
-        ),
 })
 public class UnitAddressEntity extends SumiffiikEntity implements IdentifiedEntity {
 

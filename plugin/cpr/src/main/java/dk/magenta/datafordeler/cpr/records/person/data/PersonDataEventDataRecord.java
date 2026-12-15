@@ -22,7 +22,6 @@ import static dk.magenta.datafordeler.core.database.Bitemporal.fixOffsetIn;
 @Table(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME, indexes = {
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_ENTITY, columnList = PersonDataEventDataRecord.DB_FIELD_ENTITY + DatabaseEntry.REF),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_FIELD, columnList = PersonDataEventDataRecord.DB_FIELD_FIELD),
-        @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_TIMESTAMP+"_new", columnList = PersonDataEventDataRecord.DB_FIELD_TIMESTAMP+"_new"),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonDataEventDataRecord.TABLE_NAME + PersonDataEventDataRecord.DB_FIELD_TIMESTAMP, columnList = PersonDataEventDataRecord.DB_FIELD_TIMESTAMP)
 })
 public class PersonDataEventDataRecord extends CprRecordEntity {
@@ -37,7 +36,6 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
     public PersonDataEventDataRecord(OffsetDateTime timestamp, String field, Long oldItem, String text) {
         this.setDafoUpdated(OffsetDateTime.now());
         this.timestamp = timestamp;
-        this.timestampNew = timestamp;
         this.field = field;
         this.oldItem = oldItem;
         this.text = text;
@@ -91,11 +89,6 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
     @JsonIgnore
     private OffsetDateTime timestamp;
 
-    @JsonIgnore
-    @Column(name = DB_FIELD_TIMESTAMP+"_new")
-    private OffsetDateTime timestampNew;
-
-
     public static final String DB_FIELD_OLD_ITEM = "oldItem";
     @Column(name = DB_FIELD_OLD_ITEM)
     @JsonIgnore
@@ -114,11 +107,6 @@ public class PersonDataEventDataRecord extends CprRecordEntity {
     @Override
     public IdentifiedEntity getNewest(Collection<IdentifiedEntity> collection) {
         return null;
-    }
-
-    public void updateTimestamp() {
-        super.updateTimestamp();
-        this.timestamp = this.timestampNew;
     }
 
     public static List<String> updateFields() {

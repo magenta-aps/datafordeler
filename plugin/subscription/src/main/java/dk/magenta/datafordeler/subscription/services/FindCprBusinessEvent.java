@@ -108,7 +108,7 @@ public class FindCprBusinessEvent {
                 if (!allowCallingOtherConsumersSubscriptions && !subscription.getSubscriber().getSubscriberId().equals(Optional.ofNullable(request.getHeader("uxp-client")).orElse(user.getIdentity()).replaceAll("/", "_"))) {
                     return this.getErrorMessage("No access", HttpStatus.FORBIDDEN);
                 }
-                String hql = "SELECT max(event."+"timestampNew"+") " +
+                String hql = "SELECT max(event."+"timestamp"+") " +
                         "FROM " + PersonEventDataRecord.class.getCanonicalName() + " event ";
                 Query timestampQuery = session.createQuery(hql);
                 OffsetDateTime newestEventTimestamp = (OffsetDateTime) timestampQuery.getResultList().get(0);
@@ -146,9 +146,9 @@ public class FindCprBusinessEvent {
                         " INNER JOIN " + PersonEventDataRecord.class.getCanonicalName() + " dataeventDataRecord ON (person = dataeventDataRecord.entity) " +
                         " where (list.listId=:listId OR :listId IS NULL) AND" +
                         " (dataeventDataRecord.eventId=:eventId OR :eventId IS NULL) AND" +
-                        " (dataeventDataRecord."+"timestampNew"+" IS NOT NULL) AND" +
-                        " (dataeventDataRecord."+"timestampNew"+" >= :offsetTimestampGTE OR :offsetTimestampGTE IS NULL) AND" +
-                        " (dataeventDataRecord."+"timestampNew"+" <= :offsetTimestampLTE OR :offsetTimestampLTE IS NULL)";
+                        " (dataeventDataRecord."+"timestamp"+" IS NOT NULL) AND" +
+                        " (dataeventDataRecord."+"timestamp"+" >= :offsetTimestampGTE OR :offsetTimestampGTE IS NULL) AND" +
+                        " (dataeventDataRecord."+"timestamp"+" <= :offsetTimestampLTE OR :offsetTimestampLTE IS NULL)";
 
                 Query query = session.createQuery(queryString);
                 if (pageSize != null) {
