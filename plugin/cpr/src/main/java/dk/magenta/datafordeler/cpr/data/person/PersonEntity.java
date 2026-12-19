@@ -41,7 +41,7 @@ import java.util.stream.Collectors;
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonEntity.TABLE_NAME + PersonEntity.DB_FIELD_DAFO_UPDATED, columnList = PersonEntity.DB_FIELD_DAFO_UPDATED),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + PersonEntity.TABLE_NAME + PersonEntity.DB_FIELD_DAFO_UPDATED+"_new", columnList = PersonEntity.DB_FIELD_DAFO_UPDATED+"_new")
 })
-public class PersonEntity extends CprRecordEntity implements MigrateModel {
+public class PersonEntity extends CprRecordEntity {
 
     public static final String TABLE_NAME = "cpr_person_entity";
 

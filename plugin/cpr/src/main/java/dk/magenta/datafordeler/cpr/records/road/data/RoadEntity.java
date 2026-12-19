@@ -2,6 +2,7 @@ package dk.magenta.datafordeler.cpr.records.road.data;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import dk.magenta.datafordeler.core.database.*;
+import dk.magenta.datafordeler.core.migration.MigrateModel;
 import dk.magenta.datafordeler.cpr.CprPlugin;
 import dk.magenta.datafordeler.cpr.data.CprRecordEntity;
 import dk.magenta.datafordeler.cpr.records.BitemporalSet;
@@ -26,7 +27,7 @@ import java.util.*;
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + RoadEntity.TABLE_NAME + RoadEntity.DB_FIELD_DAFO_UPDATED, columnList = RoadEntity.DB_FIELD_DAFO_UPDATED),
         @Index(name = CprPlugin.DEBUG_TABLE_PREFIX + RoadEntity.TABLE_NAME + RoadEntity.DB_FIELD_DAFO_UPDATED + "_new", columnList = RoadEntity.DB_FIELD_DAFO_UPDATED+"_new")
 })
-public class RoadEntity extends CprRecordEntity {
+public class RoadEntity extends CprRecordEntity implements MigrateModel {
 
 
     public static final String TABLE_NAME = "cpr_road_entity";
