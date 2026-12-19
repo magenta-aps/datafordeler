@@ -22,7 +22,7 @@ public abstract class CprRecordEntity extends DatabaseEntry implements Identifie
 
     public static final String DB_FIELD_IDENTIFICATION = "identification";
 
-    @OneToOne(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH})
+    @OneToOne(fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REFRESH})
     @JoinColumn(name = DB_FIELD_IDENTIFICATION)
     public Identification identification;
 
